@@ -16,7 +16,7 @@ in
 
   config = lib.mkIf cfg.enable (
     lib.mkMerge [
-      (lib.mkIf pkgs.stdenv.isLinux {
+      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
         services.gnome-keyring.enable = true;
         services.ssh-agent.enable = true;
       })
@@ -41,11 +41,11 @@ in
           };
 
           extraConfig = lib.concatStringsSep "" (
-            lib.optional pkgs.stdenv.isLinux ''
+            lib.optional pkgs.stdenv.hostPlatform.isLinux ''
               Host *
                 IdentityAgent ~/.1password/agent.sock
             ''
-            ++ lib.optional pkgs.stdenv.isDarwin ''
+            ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin ''
               Host *
                 IdentityAgent "~/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock"
             ''

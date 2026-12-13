@@ -26,13 +26,6 @@ in
     stylix = {
       enable = true;
 
-      # nixos only
-      cursor = {
-        size = 8;
-        package = pkgs.vanilla-dmz;
-        name = "Vanilla-DMZ";
-      };
-
       # nixos and darwin
       fonts = {
         sizes = {

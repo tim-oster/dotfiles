@@ -41,7 +41,7 @@ in
     };
 
     # aarch64-darwin is not supported directly
-    services.podman.enable = !pkgs.stdenv.isDarwin;
+    services.podman.enable = !pkgs.stdenv.hostPlatform.isDarwin;
 
     home.packages = lib.mkMerge [
       [
@@ -99,7 +99,7 @@ in
         '')
       ]
 
-      (lib.mkIf pkgs.stdenv.isLinux [
+      (lib.mkIf pkgs.stdenv.hostPlatform.isLinux [
         (pkgs.writeShellScriptBin "ws-dev" ''
           ALLOWED_FOLDERS=("dev")
           DIR=''\$(fd --full-path $HOME --max-depth=1 --type directory ''\${ALLOWED_FOLDERS[@]} | rofi -dmenu -p "Select workspace: ")

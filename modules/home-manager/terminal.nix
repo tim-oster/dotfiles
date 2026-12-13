@@ -49,10 +49,10 @@ in
             export PATH="$HOME/.local/bin:$PATH"
           ''
         ]
-        ++ lib.optional (pkgs.stdenv.isDarwin && cfg.podmanSupport) ''
+        ++ lib.optional (pkgs.stdenv.hostPlatform.isDarwin && cfg.podmanSupport) ''
           export DOCKER_HOST="unix://$(podman machine inspect --format '{{.ConnectionInfo.PodmanSocket.Path}}')"
         ''
-        ++ lib.optional (pkgs.stdenv.isLinux && cfg.podmanSupport) ''
+        ++ lib.optional (pkgs.stdenv.hostPlatform.isLinux && cfg.podmanSupport) ''
           export DOCKER_HOST="unix://$(podman info --format '{{.Host.RemoteSocket.Path}}')"
         ''
       );
